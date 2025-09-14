@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>aSAH Neurocritical Care Resource | Dr. Islam Khatab</title>
+    <style>
+        /* style.css */
+
+        /* --- Global Styles & Variables --- */
+        :root {
+            --primary-color: #005A9C; /* A professional, deep blue */
+            --secondary-color: #003366; /* A darker blue for accents */
+            --light-gray: #f4f7f6;
+            --medium-gray: #e1e1e1;
+            --dark-gray: #333333;
+            --highlight-color: #ffc107; /* Yellow for search highlights */
+            --font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+            --box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            --border-radius: 8px;
+        }
+
+        /* Smooth scroll behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-family);
+            line-height: 1.6;
+            color: var(--dark-gray);
+            background-color: var(--light-gray);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* --- Header --- */
+        .site-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            border-bottom: 5px solid var(--secondary-color);
+        }
+
+        .site-header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: 600;
+        }
+
+        /* --- Navigation Bar --- */
+        .navbar {
+            position: sticky;
+            top: 0;
+            background-color: #ffffff;
+            z-index: 1000;
+            box-shadow: var(--box-shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 2rem;
+            flex-wrap: wrap; /* Allows wrapping for smaller screens */
+        }
+
+        .nav-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .nav-links li a {
+            display: block;
+            color: var(--primary-color);
+            text-decoration: none;
+            padding: 1rem;
+            font-weight: 600;
+            transition: background-color 0.3s, color 0.3s;
+            border-radius: 4px;
+        }
+
+        .nav-links li a:hover,
+        .nav-links li a.active-nav {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .search-container {
+            display: flex;
+            align-items: center;
+        }
+
+        #search-input {
+            padding: 8px 12px;
+            border: 2px solid var(--medium-gray);
+            border-radius: var(--border-radius) 0 0 var(--border-radius);
+            border-right: none;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        #search-input:focus {
+            border-color: var(--primary-color);
+        }
+
+        #search-button {
+            padding: 8px 12px;
+            background-color: var(--primary-color);
+            color: white;
+            border: 2px solid var(--primary-color);
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        #search-button:hover {
+            background-color: var(--secondary-color);
+        }
+
+        /* --- Main Content & Accordion --- */
+        main {
+            padding: 2rem 0;
+        }
+
+        .accordion-item {
+            background-color: #ffffff;
+            margin-bottom: 1rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            overflow: hidden; /* Important for the max-height transition */
+            transition: all 0.4s ease-in-out;
+        }
+
+        .accordion-button {
+            background-color: #ffffff;
+            color: var(--secondary-color);
+            cursor: pointer;
+            padding: 18px 25px;
+            width: 100%;
+            text-align: left;
+            border: none;
+            outline: none;
+            font-size: 1.25rem;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .accordion-button.active,
+        .accordion-button:hover {
+            background-color: var(--light-gray);
+        }
+
+        /* Highlight animation for selected section */
+        .accordion-item.active-section {
+            border-left: 5px solid var(--primary-color);
+            transform: scale(1.01);
+        }
+
+        .accordion-button::after {
+            content: '\002B'; /* Plus sign */
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 1.5rem;
+            transition: transform 0.3s;
+        }
+
+        .accordion-button.active::after {
+            content: "\2212"; /* Minus sign */
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out;
+            padding: 0 25px;
+            border-top: 1px solid var(--medium-gray);
+        }
+        
+        .accordion-content .content-inner {
+            padding: 20px 0;
+        }
+
+        .accordion-content h3 {
+            color: var(--primary-color);
+            margin-top: 0;
+        }
+
+        .accordion-content ul {
+            list-style-type: disc;
+            padding-left: 20px;
+        }
+        
+        .accordion-content a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .accordion-content a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Search highlight style */
+        .highlight {
+            background-color: var(--highlight-color);
+            font-weight: bold;
+            border-radius: 3px;
+            padding: 1px 2px;
+        }
+        
+        /* --- Footer --- */
+        .site-footer {
+            background-color: var(--secondary-color);
+            color: #ffffff;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .site-footer p {
+            margin: 0.5rem 0;
+        }
+
+        .disclaimer {
+            font-style: italic;
+            font-size: 0.9rem;
+            color: #dddddd;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 992px) {
+            .site-header h1 {
+                font-size: 2rem;
+            }
+
+            .navbar {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 1rem;
+            }
+
+            .search-container {
+                width: 100%;
+                margin-top: 1rem;
+            }
+
+            #search-input {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .nav-links li a {
+                padding: 0.8rem;
+                text-align: center;
+                border-bottom: 1px solid var(--medium-gray);
+            }
+            
+            .nav-links li:last-child a {
+                border-bottom: none;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <h1>Aneurysmal Subarachnoid Hemorrhage (aSAH) – Educational Resource by Dr. Islam Khatab</h1>
+    </header>
+
+    <nav class="navbar">
+        <ul class="nav-links">
+            <li><a href="#home" class="nav-link">Home</a></li>
+            <li><a href="#pathophysiology" class="nav-link">Pathophysiology</a></li>
+            <li><a href="#presentation" class="nav-link">Clinical Presentation</a></li>
+            <li><a href="#diagnosis" class="nav-link">Diagnosis</a></li>
+            <li><a href="#management" class="nav-link">Management & Monitoring</a></li>
+            <li><a href="#complications" class="nav-link">Complications</a></li>
+            <li><a href="#prognosis" class="nav-link">Prognosis & Outcomes</a></li>
+            <li><a href="#references" class="nav-link">References & Guidelines</a></li>
+        </ul>
+        <div class="search-container">
+            <input type="search" id="search-input" placeholder="Search content...">
+            <button id="search-button" aria-label="Search">🔍</button>
+        </div>
+    </nav>
+
+    <main class="container" id="main-content">
+
+        <section id="home" class="accordion-item">
+            <button class="accordion-button">Welcome to the aSAH Educational Resource</button>
+            <div class="accordion-content">
+                <div class="content-inner">
+                    <p>This resource provides a comprehensive, evidence-based overview of aneurysmal subarachnoid hemorrhage (aSAH) from a neurocritical care perspective. It is intended for medical students, residents, fellows, and other healthcare professionals involved in the care of these critically ill patients.</p>
+                    <p>aSAH is a devastating form of hemorrhagic stroke with high morbidity and mortality, requiring specialized and multidisciplinary management in an intensive care setting. This guide covers the essential aspects from initial diagnosis to the management of complex complications like delayed cerebral ischemia (DCI).</p>
+                    <p>Navigate through the sections using the menu above to explore each topic in detail.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="pathophysiology" class="accordion-item">
+            <button class="accordion-button">Pathophysiology</button>
+            <div class="accordion-content">
+                <div class="content-inner">
+                    <h3>Aneurysm Formation and Rupture</h3>
+                    <p>Saccular ("berry") aneurysms typically form at arterial bifurcations in the Circle of Willis. Hemodynamic stress, inflammation, and genetic predispositions contribute to vessel wall weakening, leading to outpouching. Rupture occurs when wall shear stress exceeds the tensile strength of the aneurysm wall, extravasating arterial blood into the subarachnoid space.</p>
+                    <h3>Early Brain Injury (EBI)</h3>
+                    <p>The initial hemorrhage causes an abrupt increase in intracranial pressure (ICP), often leading to a transient global cerebral ischemia. This triggers a cascade of events including excitotoxicity, oxidative stress, inflammation, and blood-brain barrier disruption. EBI is a major determinant of initial clinical grade and overall outcome.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="presentation" class="accordion-item">
+            <button class="accordion-button">Clinical Presentation</button>
+            <div class="accordion-content">
+                <div class="content-inner">
+                    <h3>The "Thunderclap" Headache</h3>
+                    <p>The pathognomonic symptom is a sudden, severe headache, often described as the "worst headache of my life," reaching maximal intensity within seconds to a minute. It can be associated with nausea, vomiting, photophobia, nuchal rigidity (meningismus), and a transient or persistent loss of consciousness.</p>
+                    <h3>Clinical Grading Scales</h3>
+                    <p>Patient severity is assessed using scales like the Hunt and Hess (H&H) scale or the World Federation of Neurological Surgeons (WFNS) scale. These scales correlate with prognosis and guide management decisions.</p>
+                    <ul>
+                        <li><strong>Hunt and Hess Grade 1:</strong> Asymptomatic or minimal headache.</li>
+                        <li><strong>Hunt and Hess Grade 5:</strong> Deep coma, decerebrate posturing.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="diagnosis" class="accordion-item">
+            <button class="accordion-button">Diagnosis</button>
+            <div class="accordion-content">
+                <div class="content-inner">
+                    <h3>Initial Imaging</h3>
+                    <p><strong>Non-contrast head CT (NCCT)</strong> is the first-line diagnostic test, with a sensitivity of >95% in the first 24 hours. It reveals hyperdense material (blood) in the basal cisterns, sulci, and ventricles. The distribution of blood can suggest the location of the ruptured aneurysm (Fisher Scale).</p>
+                    <h3>Lumbar Puncture (LP)</h3>
+                    <p>If the NCCT is negative but clinical suspicion remains high (e.g., classic thunderclap headache), an LP is performed. The presence of <strong>xanthochromia</strong> (yellowish CSF supernatant due to bilirubin breakdown) is diagnostic of SAH.</p>
+                    <h3>Vascular Imaging</h3>
+                    <p>Once SAH is confirmed, <strong>CT Angiography (CTA)</strong> is typically the next step to identify the causative aneurysm. Digital Subtraction Angiography (DSA) remains the gold standard for definitive characterization and treatment planning.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="management" class="accordion-item">
+            <button class="accordion-button">Management & Monitoring</button>
+            <div class="accordion-content">
+                <div class="content-inner">
+                    <h3>Aneurysm Securement</h3>
+                    <p>The primary goal is to prevent re-bleeding. This is achieved by either endovascular coiling or surgical clipping, typically within 24-48 hours of rupture.</p>
+                    <h3>Neurocritical Care Management</h3>
+                    <ul>
+                        <li><strong>Blood Pressure Control:</strong> Maintain systolic blood pressure <160 mmHg prior to aneurysm securement to balance re-bleeding risk against cerebral perfusion.</li>
+                        <li><strong>ICP Monitoring:</strong> An external ventricular drain (EVD) may be placed to monitor ICP and divert CSF, especially in cases of hydrocephalus.</li>
+                        <li><strong>Seizure Prophylaxis:</strong> Short-term prophylaxis with agents like levetiracetam is often considered.</li>
+                        <li><strong>Medical Support:</strong> Includes strict electrolyte management, glucose control, DVT prophylaxis, and fever prevention.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="complications" class="accordion-item">
+            <button class="accordion-button">Complications (esp. Vasospasm, DCI)</button>
+            <div class="accordion-content">
+                <div class="content-inner">
+                    <h3>Cerebral Vasospasm and Delayed Cerebral Ischemia (DCI)</h3>
+                    <p><strong>Vasospasm</strong> is the radiological or sonographic narrowing of cerebral arteries, typically occurring 4-14 days after aSAH. <strong>DCI</strong> is the clinical syndrome of new focal neurological deficits or a decrease in consciousness attributed to ischemia from vasospasm. It is a leading cause of morbidity and mortality in survivors of the initial hemorrhage.</p>
+                    <h3>Prevention and Monitoring</h3>
+                    <ul>
+                        <li><strong>Nimodipine:</strong> Oral nimodipine (60 mg every 4 hours) is the only medication proven to improve outcomes, likely by preventing DCI rather than reversing large-vessel vasospasm.</li>
+                        <li><strong>Euvolemia:</strong> Maintain a neutral fluid balance to ensure adequate cerebral perfusion pressure (CPP).</li>
+                        <li><strong>Monitoring:</strong> Neurological exams, Transcranial Doppler (TCD), and CTA/CTP are used to monitor for vasospasm and DCI.</li>
+                    </ul>
+                    <h3>Treatment of DCI</h3>
+                    <p>Treatment involves "induced hypertension" (using vasopressors like norepinephrine) to augment CPP. If this fails, endovascular therapy with intra-arterial vasodilators or balloon angioplasty may be performed.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="prognosis" class="accordion-item">
+            <button class="accordion-button">Prognosis & Outcomes</button>
+            <div class="accordion-content">
+                <div class="content-inner">
+                    <p>Despite advances in care, aSAH remains a highly morbid condition. Approximately one-third of patients die, and another third are left with significant permanent disability. Key predictors of poor outcome include:</p>
+                    <ul>
+                        <li>Poor initial clinical grade (high H&H or WFNS score)</li>
+                        <li>Large aneurysm size and posterior circulation location</li>
+                        <li>Presence of thick cisternal clot (high Fisher grade)</li>
+                        <li>Advanced age and pre-existing medical comorbidities</li>
+                        <li>Development of DCI or other neurological complications</li>
+                    </ul>
+                    <p>Long-term survivors often face challenges with cognitive dysfunction, fatigue, anxiety, and depression.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="references" class="accordion-item">
+            <button class="accordion-button">References & Guidelines</button>
+            <div class="accordion-content">
+                <div class="content-inner">
+                    <h3>Key Clinical Guidelines</h3>
+                    <p>The management of aSAH is guided by recommendations from several major neurological and neurosurgical societies. These documents provide evidence-based frameworks for diagnosis, treatment, and complication management.</p>
+                    <ul>
+                        <li><a href="https://www.ahajournals.org/doi/10.1161/STR.0000000000000436" target="_blank" rel="noopener noreferrer">2023 AHA/ASA Guideline for the Management of Patients With Aneurysmal Subarachnoid Hemorrhage</a></li>
+                        <li><a href="https://link.springer.com/article/10.1007/s12028-011-9540-z" target="_blank" rel="noopener noreferrer">Neurocritical Care Society (NCS) Guidelines on SAH Management (Note: Older, but foundational)</a></li>
+                        <li><a href="https://www.eans.org/page/guidelines" target="_blank" rel="noopener noreferrer">European Association of Neurosurgical Societies (EANS) Guidelines</a></li>
+                    </ul>
+                    <h3>Seminal Papers</h3>
+                    <p><em>(Placeholder for links to key research articles and clinical trials...)</em></p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>Copyright © 2025 Dr. Islam Khatab</p>
+        <p class="disclaimer">Disclaimer: For educational purposes only. This website is not a substitute for professional medical advice, diagnosis, or treatment.</p>
+    </footer>
+
+    <script>
+        // script.js
+
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- Accordion Functionality ---
+            const accordionItems = document.querySelectorAll('.accordion-item');
+
+            accordionItems.forEach(item => {
+                const button = item.querySelector('.accordion-button');
+                const content = item.querySelector('.accordion-content');
+
+                button.addEventListener('click', () => {
+                    const isActive = button.classList.contains('active');
+
+                    // Close all other accordions
+                    accordionItems.forEach(otherItem => {
+                        otherItem.querySelector('.accordion-button').classList.remove('active');
+                        otherItem.querySelector('.accordion-content').style.maxHeight = null;
+                        otherItem.classList.remove('active-section');
+                    });
+
+                    // Open the clicked accordion if it wasn't already open
+                    if (!isActive) {
+                        button.classList.add('active');
+                        item.classList.add('active-section');
+                        content.style.maxHeight = content.scrollHeight + 'px';
+                    }
+                });
+            });
+
+            // Auto-open the 'Home' section by default on page load
+            const homeButton = document.querySelector('#home .accordion-button');
+            if (homeButton) {
+                homeButton.click();
+            }
+
+
+            // --- Smooth Scrolling & Active Nav Link Highlighting ---
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Remove active class from all nav links
+                    navLinks.forEach(nav => nav.classList.remove('active-nav'));
+                    // Add active class to the clicked link
+                    this.classList.add('active-nav');
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    
+                    if (targetSection) {
+                        const targetAccordionButton = targetSection.querySelector('.accordion-button');
+                        
+                        // Open the corresponding accordion section if not already open
+                        if (!targetAccordionButton.classList.contains('active')) {
+                            targetAccordionButton.click();
+                        }
+                        
+                        // Smoothly scroll to the section
+                        // A small timeout allows the accordion to open before scrolling
+                        setTimeout(() => {
+                           window.scrollTo({
+                                top: targetSection.offsetTop - 80, // Offset for sticky navbar
+                                behavior: 'smooth'
+                           });
+                        }, 300); // Should be less than accordion transition time
+                    }
+                });
+            });
+            
+            // --- Search Functionality ---
+            const searchInput = document.getElementById('search-input');
+            const searchButton = document.getElementById('search-button');
+            const contentArea = document.getElementById('main-content');
+            
+            // Store original content to revert highlights
+            const originalContent = new Map();
+            document.querySelectorAll('.accordion-content .content-inner').forEach((el, i) => {
+                originalContent.set(i, el.innerHTML);
+            });
+
+            const performSearch = () => {
+                const searchTerm = searchInput.value.trim();
+
+                // 1. Revert to original content to clear previous highlights
+                originalContent.forEach((html, i) => {
+                    document.querySelectorAll('.accordion-content .content-inner')[i].innerHTML = html;
+                });
+
+                if (searchTerm === '') {
+                    return; // Exit if search is empty
+                }
+
+                const regex = new RegExp(searchTerm, 'gi'); // 'g' for global, 'i' for case-insensitive
+                
+                // 2. Apply new highlights
+                document.querySelectorAll('.accordion-content .content-inner').forEach(el => {
+                    el.innerHTML = el.innerHTML.replace(regex, `<span class="highlight">$&</span>`);
+                });
+
+                // 3. Open sections that contain search results
+                let firstMatch = null;
+                accordionItems.forEach(item => {
+                    const content = item.querySelector('.accordion-content');
+                    const button = item.querySelector('.accordion-button');
+                    if (content.querySelector('.highlight')) {
+                        if (!button.classList.contains('active')) {
+                            button.classList.add('active');
+                            item.classList.add('active-section');
+                            content.style.maxHeight = content.scrollHeight + 'px';
+                        }
+                        if (!firstMatch) {
+                            firstMatch = item;
+                        }
+                    } else {
+                        // Optionally close sections without results
+                        button.classList.remove('active');
+                        item.classList.remove('active-section');
+                        content.style.maxHeight = null;
+                    }
+                });
+                
+                // 4. Scroll to the first match
+                if (firstMatch) {
+                    setTimeout(() => {
+                        window.scrollTo({
+                            top: firstMatch.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }, 300);
+                }
+            };
+            
+            // Trigger search on button click or pressing Enter in the input field
+            searchButton.addEventListener('click', performSearch);
+            searchInput.addEventListener('keyup', (event) => {
+                if (event.key === 'Enter') {
+                    performSearch();
+                }
+            });
+
+        });
+    </script>
+
+</body>
+</html>
